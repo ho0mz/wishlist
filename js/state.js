@@ -15,7 +15,7 @@ export function createInitialState() {
       {
         id: birthdayId,
         name: 'День рождения',
-        icon: '🎂',
+        icon: '01',
         createdAt: now,
         wishes: [
           {
@@ -43,7 +43,7 @@ export function createInitialState() {
       {
         id: homeId,
         name: 'Дом и уют',
-        icon: '🪴',
+        icon: '02',
         createdAt: now,
         wishes: [
           {
@@ -59,7 +59,7 @@ export function createInitialState() {
       {
         id: travelId,
         name: 'Места, куда хочу',
-        icon: '✈️',
+        icon: '03',
         createdAt: now,
         wishes: [
           {
@@ -80,7 +80,7 @@ export function normalizeState(value) {
     .map((list) => ({
       id: list.id,
       name: typeof list.name === 'string' && list.name.trim() ? list.name.trim() : 'Мой список',
-      icon: typeof list.icon === 'string' ? list.icon : '✨',
+      icon: typeof list.icon === 'string' ? list.icon : '01',
       createdAt: list.createdAt || new Date().toISOString(),
       wishes: Array.isArray(list.wishes)
         ? list.wishes.filter((wish) => wish && typeof wish.id === 'string').map((wish) => ({

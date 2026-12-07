@@ -1,11 +1,11 @@
 export const CATEGORIES = {
-  tech: { label: 'Техника', icon: '🎧' },
-  home: { label: 'Дом и уют', icon: '🏡' },
-  books: { label: 'Книги', icon: '📚' },
-  style: { label: 'Стиль', icon: '👜' },
-  hobby: { label: 'Хобби', icon: '🎨' },
-  travel: { label: 'Путешествия', icon: '✈️' },
-  other: { label: 'Другое', icon: '✨' }
+  tech: { label: 'Техника', code: '01' },
+  home: { label: 'Дом и уют', code: '02' },
+  books: { label: 'Книги', code: '03' },
+  style: { label: 'Стиль', code: '04' },
+  hobby: { label: 'Хобби', code: '05' },
+  travel: { label: 'Путешествия', code: '06' },
+  other: { label: 'Другое', code: '07' }
 };
 
 export const PRIORITIES = {

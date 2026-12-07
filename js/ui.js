@@ -40,7 +40,7 @@ function makeWishCard(wish) {
 
   const art = element('div', `wish-art art-${card.dataset.category}`);
   art.append(element('span', 'art-orbit orbit-one'), element('span', 'art-orbit orbit-two'));
-  art.append(element('span', 'art-icon', category.icon));
+  art.append(element('span', 'art-icon', category.code));
   const status = element('span', `status-pill ${wish.status === 'purchased' ? 'status-done' : 'status-planned'}`,
     wish.status === 'purchased' ? '✓ Уже есть' : 'В планах');
   art.append(status);
@@ -92,10 +92,16 @@ function makeSidebar(state, activeList) {
   const sidebar = element('aside', 'sidebar');
   const brand = element('a', 'brand', '');
   brand.href = '#top';
-  brand.append(element('span', 'brand-mark', '♡'));
-  const brandText = element('span', 'brand-copy');
-  brandText.append(element('strong', '', 'wishlist'), element('small', '', 'твои идеи, бережно'));
-  brand.append(brandText);
+  brand.append(element('span', 'brand-mark', 'W'));
+
+const brandText = element('span', 'brand-copy');
+
+brandText.append(
+  element('strong', '', 'WISHLIST'),
+  element('small', '', 'PERSONAL ARCHIVE')
+);
+
+brand.append(brandText);
 
   const sectionHead = element('div', 'sidebar-section-head');
   sectionHead.append(element('span', 'sidebar-eyebrow', 'МОИ СПИСКИ'));
@@ -103,12 +109,16 @@ function makeSidebar(state, activeList) {
 
   const nav = element('nav', 'list-nav');
   nav.setAttribute('aria-label', 'Мои списки желаний');
-  state.lists.forEach((list) => {
+  state.lists.forEach((list, index) => {
     const item = element('button', `list-nav-item ${list.id === activeList.id ? 'is-active' : ''}`);
     item.type = 'button';
     item.dataset.action = 'select-list';
     item.dataset.listId = list.id;
-    const icon = element('span', 'list-nav-icon', list.icon || '✨');
+    const icon = element(
+  'span',
+  'list-nav-icon',
+  String(index + 1).padStart(2, '0')
+);
     const name = element('span', 'list-nav-name', list.name);
     const count = element('span', 'list-nav-count', list.wishes.length);
     item.append(icon, name, count);
@@ -143,6 +153,7 @@ export function renderApp(root, state, filters) {
   const topbarLabel = element('div', 'topbar-label');
   topbarLabel.append(element('span', 'topbar-dot'), element('span', '', 'ТВОЁ ПРОСТРАНСТВО ЖЕЛАНИЙ'));
   const topbarActions = element('div', 'topbar-actions');
+
   const isDarkTheme = getTheme() === 'dark';
 
 const themeButton = actionButton(
@@ -161,8 +172,8 @@ themeButton.setAttribute(
 themeButton.setAttribute('aria-pressed', String(isDarkTheme));
 
 themeButton.title = isDarkTheme
-  ? 'Переключить на светлую тему'
-  : 'Переключить на тёмную тему';
+  ? 'Светлая тема'
+  : 'Тёмная тема';
 
 topbarActions.append(themeButton);
   topbarActions.append(actionButton('Экспорт списка ↓', 'export-list', 'button button-outline button-small'));
@@ -185,8 +196,10 @@ topbarActions.append(themeButton);
 
   const heroAside = element('div', 'hero-aside');
   const heroIllustration = element('div', 'hero-illustration');
-  heroIllustration.append(element('span', 'hero-star star-a', '✳'), element('span', 'hero-star star-b', '✦'),
-    element('span', 'hero-heart', '♡'), element('span', 'hero-spark', '✧'));
+
+heroIllustration.append(
+  element('span', 'hero-heart', 'W')
+);
   heroAside.append(heroIllustration);
   const heroButtons = element('div', 'hero-buttons');
   heroButtons.append(actionButton('+ Добавить желание', 'add-wish', 'button button-primary'));
@@ -198,11 +211,18 @@ topbarActions.append(themeButton);
   const stats = element('section', 'stats-grid');
   stats.setAttribute('aria-label', 'Статистика списка');
   stats.append(
-    makeStat('♡', 'Всего желаний', allWishes.length, 'в этом списке', 'stat-lilac'),
-    makeStat('✦', 'В планах', planned, 'ещё впереди', 'stat-peach'),
-    makeStat('✓', 'Исполнено', purchased, 'уже сбылось', 'stat-mint'),
-    makeStat('₽', 'Бюджет мечты', formatMoney(estimatedTotal), 'стоимость желаний в планах', 'stat-blue')
-  );
+  makeStat('01', 'Всего желаний', allWishes.length,
+    'в этом списке', 'stat-lilac'),
+
+  makeStat('02', 'В планах', planned,
+    'ещё впереди', 'stat-peach'),
+
+  makeStat('03', 'Исполнено', purchased,
+    'уже сбылось', 'stat-mint'),
+
+  makeStat('04', 'Бюджет мечты', formatMoney(estimatedTotal),
+    'стоимость желаний в планах', 'stat-blue')
+);
 
   const sectionHeader = element('div', 'section-heading');
   const sectionTitle = element('div', 'section-title-wrap');
@@ -236,7 +256,7 @@ topbarActions.append(themeButton);
 
   const empty = element('div', 'empty-state');
   empty.id = 'empty-state';
-  empty.append(element('span', 'empty-icon', '✧'), element('h3', '', allWishes.length ? 'Ничего не нашлось' : 'Здесь пока свободно'),
+  empty.append(element('span', 'empty-icon', '01'), element('h3', '', allWishes.length ? 'Ничего не нашлось' : 'Здесь пока свободно'),
     element('p', '', allWishes.length ? 'Попробуй изменить поиск или фильтры.' : 'Добавь первое желание — пусть список начнёт наполняться приятными планами.'));
   if (!allWishes.length) empty.append(actionButton('+ Добавить первое желание', 'add-wish', 'button button-primary'));
   else if (visibleWishes.length === 0) {
@@ -246,7 +266,10 @@ topbarActions.append(themeButton);
   } else empty.hidden = true;
 
   const listFooter = element('div', 'list-footer');
-  listFooter.append(element('span', '', 'Мечты любят порядок'), element('span', '', '♡ Wishlist · всё хранится только у тебя'));
+  listFooter.append(
+  element('span', '', 'WISHLIST / PERSONAL COLLECTION'),
+  element('span', '', 'PRIVATE ARCHIVE · ДАННЫЕ ХРАНЯТСЯ ЛОКАЛЬНО')
+);
 
   workspace.append(topbar, hero, stats, sectionHeader, filtersBar, grid, empty, listFooter);
   shell.append(workspace);
@@ -374,7 +397,14 @@ export function openWishDialog(list, wish, onSave) {
   titleInput.maxLength = 100;
   const priceInput = inputControl('number', 'price', wish?.price ?? '', '₽');
   const urlInput = inputControl('url', 'url', wish?.url || '', 'https://…');
-  const categorySelect = selectControl('category', Object.entries(CATEGORIES).map(([key, value]) => [key, `${value.icon}  ${value.label}`]), wish?.category || 'other');
+  const categorySelect = selectControl(
+  'category',
+  Object.entries(CATEGORIES).map(([key, value]) => [
+    key,
+    value.label
+  ]),
+  wish?.category || 'other'
+);
   const prioritySelect = selectControl('priority', [['high', 'Очень хочу'], ['medium', 'Хочу'], ['low', 'Будет приятно']], wish?.priority || 'medium');
   const statusSelect = selectControl('status', [['planned', 'В планах'], ['purchased', 'Уже исполнено']], wish?.status || 'planned');
   const note = element('textarea', 'form-control form-textarea');
@@ -419,8 +449,23 @@ export function openListDialog(list, onSave) {
   const nameInput = inputControl('text', 'name', list?.name || '', 'Например, Новый год');
   nameInput.required = true;
   nameInput.maxLength = 40;
-  const iconSelect = selectControl('icon', [['🎂', '🎂  Праздник'], ['🪴', '🪴  Дом и уют'], ['✈️', '✈️  Путешествия'], ['🎁', '🎁  Подарки'], ['⭐', '⭐  Важное'], ['♡', '♡  Разное']], list?.icon || '🎁');
-  form.append(field('Название списка', nameInput), field('Значок', iconSelect));
+  const iconSelect = selectControl(
+  'icon',
+  [
+    ['01', '01 — Праздник'],
+    ['02', '02 — Дом и уют'],
+    ['03', '03 — Путешествия'],
+    ['04', '04 — Подарки'],
+    ['05', '05 — Важное'],
+    ['06', '06 — Разное']
+  ],
+  list?.icon || '01'
+);
+
+form.append(
+  field('Название списка', nameInput),
+  field('Обозначение списка', iconSelect)
+);
   const footer = element('div', 'dialog-footer');
   const cancel = actionButton('Отмена', 'close-dialog', 'button button-outline');
   cancel.addEventListener('click', close);

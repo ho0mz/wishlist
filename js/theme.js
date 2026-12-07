@@ -1,10 +1,13 @@
-const THEME_STORAGE_KEY = 'wishlist-theme-v1';
-const DEFAULT_THEME = 'light';
+const THEME_STORAGE_KEY = 'wishlist-theme-v2';
+const DEFAULT_THEME = 'dark';
 
 export function getTheme() {
   try {
     const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    return savedTheme === 'dark' ? 'dark' : DEFAULT_THEME;
+
+    return savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme
+      : DEFAULT_THEME;
   } catch (error) {
     console.warn('Не удалось прочитать настройку темы:', error);
     return DEFAULT_THEME;

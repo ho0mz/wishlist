@@ -44,7 +44,7 @@ function addWish() {
       return false;
     }
     list.wishes.unshift({ ...values, id: createId(), createdAt: new Date().toISOString() });
-    persist('Желание добавлено в список ♡');
+    persist('Желание добавлено в список');
     refresh();
     return true;
   });
@@ -148,7 +148,11 @@ app.addEventListener('click', (event) => {
     const wish = list.wishes.find((item) => item.id === wishId);
     if (!wish) return;
     wish.status = wish.status === 'purchased' ? 'planned' : 'purchased';
-    persist(wish.status === 'purchased' ? 'Отмечено как исполненное ✨' : 'Желание снова в планах');
+    persist(
+  wish.status === 'purchased'
+    ? 'Желание отмечено как исполненное'
+    : 'Желание снова в планах'
+);
     refresh();
     return;
   }
