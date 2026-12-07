@@ -2,6 +2,7 @@ import { loadState, saveState } from './storage.js';
 import { createId, getActiveList } from './state.js';
 import { renderApp, applySearch, openWishDialog, openListDialog, showToast } from './ui.js';
 import { safeExternalUrl } from './utils.js';
+import { applyTheme, toggleTheme } from './theme.js';
 
 const app = document.querySelector('#app');
 const state = loadState();
@@ -108,6 +109,20 @@ app.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
   if (!button) return;
   const { action, listId, wishId } = button.dataset;
+  if (action === 'toggle-theme') {
+  const theme = toggleTheme();
+
+  refresh();
+
+  showToast(
+    app,
+    theme === 'dark'
+      ? 'Включена тёмная тема'
+      : 'Включена светлая тема'
+  );
+
+  return;
+}
   const list = getActiveList(state);
 
   if (action === 'select-list') {
@@ -165,4 +180,5 @@ app.addEventListener('change', (event) => {
   refresh();
 });
 
+applyTheme();
 refresh();

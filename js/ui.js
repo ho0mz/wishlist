@@ -3,6 +3,7 @@ import {
   formatMoney, safeExternalUrl, getCategory, formatDate
 } from './utils.js';
 import { getActiveList } from './state.js';
+import { getTheme } from './theme.js';
 
 function makeStat(icon, label, value, caption, extraClass = '') {
   const card = element('article', `stat-card ${extraClass}`);
@@ -142,6 +143,28 @@ export function renderApp(root, state, filters) {
   const topbarLabel = element('div', 'topbar-label');
   topbarLabel.append(element('span', 'topbar-dot'), element('span', '', 'ТВОЁ ПРОСТРАНСТВО ЖЕЛАНИЙ'));
   const topbarActions = element('div', 'topbar-actions');
+  const isDarkTheme = getTheme() === 'dark';
+
+const themeButton = actionButton(
+  isDarkTheme ? '☀' : '☾',
+  'toggle-theme',
+  'button button-outline button-small theme-toggle'
+);
+
+themeButton.setAttribute(
+  'aria-label',
+  isDarkTheme
+    ? 'Включить светлую тему'
+    : 'Включить тёмную тему'
+);
+
+themeButton.setAttribute('aria-pressed', String(isDarkTheme));
+
+themeButton.title = isDarkTheme
+  ? 'Переключить на светлую тему'
+  : 'Переключить на тёмную тему';
+
+topbarActions.append(themeButton);
   topbarActions.append(actionButton('Экспорт списка ↓', 'export-list', 'button button-outline button-small'));
   topbarActions.append(element('span', 'profile-avatar', '♡'));
   topbar.append(topbarLabel, topbarActions);
