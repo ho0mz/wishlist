@@ -116,15 +116,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   letter-spacing: 1.65px;
 }
 .sidebar-add-button {
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   width: 29px;
   height: 29px;
-  place-items: center;
+  padding: 0;
+
   border: 1px solid #e8e2f5;
-  border-radius: 10px;
+  border-radius: 50%;
   background: #f4f1fc;
   color: var(--purple);
-  font-size: 19px;
+
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
+
   transition: .2s ease;
 }
 .sidebar-add-button:hover { transform: translateY(-2px); background: var(--purple-soft); }
