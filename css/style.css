@@ -268,10 +268,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   line-height: .8;
   transform: rotate(-8deg);
 }
-.hero-star, .hero-spark { position: absolute; z-index: 2; color: #a18ecb; }
-.star-a { top: 11px; right: 17px; font-size: 29px; }
-.star-b { bottom: 8px; left: 17px; color: #c89b83; font-size: 25px; }
-.hero-spark { top: 44px; left: 15px; color: #c1a8ca; font-size: 25px; }
 .hero-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
 
 .button {
@@ -1248,11 +1244,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 300;
 
   transform: none;
-}
-
-#app .hero-star,
-#app .hero-spark {
-  display: none;
 }
 
 /* Buttons */
